@@ -1,0 +1,505 @@
+@import "tailwindcss";
+
+/* الألوان من زجاج القمريات وجص الواجهات وسماء الوادي ليلاً */
+@theme {
+  --font-display: var(--font-kufam-ar), var(--font-kufam-la), "Noto Kufi Arabic", sans-serif;
+  --font-body: var(--font-plex-ar), var(--font-plex-la), "Segoe UI", Tahoma, sans-serif;
+  --color-ink: #0c1424;
+  --color-ink2: #182540;
+  --color-ink3: #263759;
+  --color-gyp: #f6efe1;
+  --color-gyp2: #c9c2b4;
+  --color-amber: #f4a92f;
+  --color-pom: #dc4a35;
+  --color-emer: #37ad7c;
+  --color-cob: #3f82de;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-ink);
+  color: var(--color-gyp);
+  font-family: var(--font-body);
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  --sl: env(safe-area-inset-left, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* شريط متعرج كأفاريز بيوت صنعاء */
+.frieze {
+  height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='13'%3E%3Cpath d='M-1 11 5.5 2 12 11 18 2 24 11' fill='none' stroke='%23f6efe1' stroke-width='2.2'/%3E%3Ccircle cx='0' cy='3.4' r='1.4' fill='%23f6efe1'/%3E%3Ccircle cx='12' cy='3.4' r='1.4' fill='%23f6efe1'/%3E%3C/svg%3E")
+    repeat-x;
+}
+
+/* العنوان: سطران على الشاشات العالية، وسطر واحد على الهاتف الأفقي */
+.title {
+  font-size: clamp(56px, 7.2vw, 92px);
+  line-height: 1.14;
+}
+@media (orientation: portrait) {
+  .title {
+    font-size: clamp(52px, 16.5vw, 96px);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .title {
+    font-size: clamp(34px, 15.5vh, 62px);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
+/* الأزرار */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.15rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-main {
+  background: var(--color-gyp);
+  color: var(--color-ink);
+}
+.btn-main:hover:not(:disabled) {
+  background: #fff;
+}
+.btn-line {
+  background: rgb(12 20 36 / 0.62);
+  color: var(--color-gyp);
+  box-shadow: inset 0 0 0 1.5px rgb(246 239 225 / 0.38);
+}
+.btn-line:hover:not(:disabled) {
+  background: rgb(38 55 89 / 0.9);
+}
+.btn-text {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  color: var(--color-gyp);
+  font-weight: 700;
+}
+.btn-text:hover {
+  color: var(--color-amber);
+}
+
+/* مقسّم الخيارات */
+.seg {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.32);
+}
+.seg button {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-gyp2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seg button:hover {
+  color: var(--color-gyp);
+}
+.seg button[aria-pressed="true"],
+.seg button[aria-selected="true"] {
+  background: var(--color-gyp);
+  color: var(--color-ink);
+}
+
+/* منزلق */
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 34px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to left, var(--color-amber) var(--p, 50%), rgb(246 239 225 / 0.22) var(--p, 50%));
+}
+.slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to left, var(--color-amber) var(--p, 50%), rgb(246 239 225 / 0.22) var(--p, 50%));
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--color-gyp);
+  border: 0;
+}
+.slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-gyp);
+  border: 0;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  background: rgb(246 239 225 / 0.22);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-gyp);
+  transition: transform 0.15s;
+}
+.switch[aria-checked="true"] {
+  background: var(--color-emer);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(-24px);
+}
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(246 239 225 / 0.35) transparent;
+}
+
+/* نافذة مقوسة لاختيار المهمة */
+.arch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 7px 8px;
+  border-radius: 999px 999px 5px 5px;
+  background: rgb(12 20 36 / 0.72);
+  box-shadow: inset 0 0 0 3px rgb(246 239 225 / 0.3);
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+  transition:
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+.arch:hover:not(:disabled) {
+  background: rgb(38 55 89 / 0.85);
+}
+.arch[aria-pressed="true"] {
+  background: rgb(38 55 89 / 0.95);
+  box-shadow: inset 0 0 0 4px var(--color-gyp);
+}
+.arch:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* مؤشر التصويب */
+.cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  --gap: 10px;
+  --c: rgb(255 251 242 / 0.92);
+  color: var(--c);
+}
+.cross i {
+  position: absolute;
+  background: var(--c);
+  box-shadow: 0 0 2px rgb(0 0 0 / 0.75);
+}
+.cross i:nth-child(1),
+.cross i:nth-child(2) {
+  width: 9px;
+  height: 2px;
+  top: -1px;
+}
+.cross i:nth-child(1) {
+  right: var(--gap);
+}
+.cross i:nth-child(2) {
+  left: var(--gap);
+}
+.cross i:nth-child(3),
+.cross i:nth-child(4) {
+  width: 2px;
+  height: 9px;
+  left: -1px;
+}
+.cross i:nth-child(3) {
+  bottom: var(--gap);
+}
+.cross i:nth-child(4) {
+  top: var(--gap);
+}
+.cross i:nth-child(5) {
+  width: 3px;
+  height: 3px;
+  left: -1.5px;
+  top: -1.5px;
+  border-radius: 50%;
+}
+.cross[data-on="1"] {
+  --c: #ff6a4d;
+}
+
+.hitmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  color: #fff;
+}
+.hitmark[data-k="head"] {
+  color: var(--color-amber);
+}
+.hitmark[data-k="kill"] {
+  color: #ff5a43;
+  width: 34px;
+  height: 34px;
+}
+
+.hurt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 48%, rgb(168 22 10 / 0.62) 100%);
+}
+
+.hud-shadow {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.85),
+    0 0 10px rgb(0 0 0 / 0.45);
+}
+
+.plate {
+  background: rgb(12 20 36 / 0.66);
+  border-radius: 5px;
+}
+
+/* أزرار اللمس: موضعها من الزاوية اليمنى السفلى، وتتبع معامل الحجم */
+.tbtn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--w) * var(--k) * 1px);
+  right: calc(var(--x) * var(--k) * 1px + var(--sr));
+  bottom: calc(var(--y) * var(--k) * 1px + var(--sb));
+  border-radius: 50%;
+  color: var(--color-gyp);
+  background: rgb(12 20 36 / 0.5);
+  box-shadow: inset 0 0 0 2px rgb(246 239 225 / 0.5);
+  touch-action: none;
+}
+.tbtn[data-on="1"] {
+  background: rgb(246 239 225 / 0.85);
+  color: var(--color-ink);
+}
+.tbtn-fire {
+  background: rgb(220 74 53 / 0.62);
+  box-shadow: inset 0 0 0 3px rgb(246 239 225 / 0.72);
+}
+
+/* مواضع عناصر العرض، مع ترتيب خاص للهاتف الطولي */
+.goal {
+  position: absolute;
+  left: 50%;
+  top: calc(9px + var(--st));
+  width: min(46vw, 430px);
+  transform: translateX(-50%);
+}
+.stick {
+  left: calc(24px + var(--sl));
+  bottom: calc(24px + var(--sb));
+}
+.sprint {
+  position: absolute;
+  left: calc(156px + var(--sl));
+  bottom: calc(26px + var(--sb));
+}
+.arms-touch {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px + var(--sb));
+  transform: translateX(-50%);
+}
+.use-btn {
+  position: absolute;
+  right: calc(var(--k) * 232px + var(--sr));
+  bottom: calc(var(--k) * 92px + var(--sb));
+  max-width: 38vw;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .goal {
+    top: calc(114px + var(--st));
+    width: 90vw;
+  }
+  .sprint {
+    left: calc(126px + var(--sl));
+    bottom: calc(140px + var(--sb));
+  }
+  .arms-touch {
+    left: calc(16px + var(--sl));
+    bottom: calc(206px + var(--sb));
+    transform: none;
+  }
+  .use-btn {
+    right: 50%;
+    bottom: calc(var(--k) * 250px + var(--sb));
+    max-width: 76vw;
+    transform: translateX(50%);
+  }
+}
+
+/* بطاقة بداية المهمة: على اللمس تبقى فوق أزرار الإبهام */
+.mcard {
+  position: absolute;
+  right: calc(20px + var(--sr));
+  top: 27%;
+  max-width: min(430px, 64vw);
+}
+.mcard h2 {
+  font-size: clamp(28px, 5.2vw, 50px);
+}
+.res-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.res-score {
+  font-size: clamp(44px, 9vw, 68px);
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mcard-touch {
+    top: calc(62px + var(--st));
+    max-width: 47vw;
+  }
+  .mcard-touch h2 {
+    font-size: 27px;
+  }
+  .mcard-touch .frieze {
+    display: none;
+  }
+  .mcard-touch p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .res {
+    gap: 0.45rem;
+  }
+  .res-head {
+    gap: 0.85rem;
+  }
+  .res-head svg {
+    width: 86px;
+  }
+  .res-head h2 {
+    font-size: 27px;
+  }
+  .res-score {
+    font-size: 38px;
+  }
+  .tight-hide {
+    display: none;
+  }
+  .tight-gap {
+    gap: 0.5rem;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+.pop {
+  animation: pop-in 0.18s ease-out;
+}
+.card-in {
+  animation: card-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .card-in {
+    animation: none;
+  }
+}
